@@ -1,0 +1,3 @@
+# Airflow for the converted DAGs, held to the versions the Airflow project tests together.
+-c https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.12.txt
+apache-airflow==3.4.1

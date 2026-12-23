@@ -1,0 +1,141 @@
+{
+ "flow": "contoso-school/CreateTemplate-FA603440-CAB6-ED11-83FE-000D3A9C5D17.json",
+ "covers": "Switch with a case and the default, Scope, SetVariable",
+ "reason": "Only the matching case runs, or the default. The variable that is never set has no documented value, so it is not checked.",
+ "docs": [
+  "https://learn.microsoft.com/azure/logic-apps/logic-apps-workflow-actions-triggers",
+  "https://learn.microsoft.com/azure/logic-apps/expression-functions-reference"
+ ],
+ "replies": {
+  "Create_Completion_Email": {
+   "outputs": {
+    "body": {
+     "responsev2": {
+      "predictionOutput": {
+       "text": "Made-up email"
+      }
+     }
+    }
+   }
+  },
+  "Create_Completion_SMS": {
+   "outputs": {
+    "body": {
+     "responsev2": {
+      "predictionOutput": {
+       "text": "Made-up SMS"
+      }
+     }
+    }
+   }
+  },
+  "Create_Completion_Email_Both": {
+   "outputs": {
+    "body": {
+     "responsev2": {
+      "predictionOutput": {
+       "text": "Made-up email"
+      }
+     }
+    }
+   }
+  },
+  "Create_Completion_SMS_Both": {
+   "outputs": {
+    "body": {
+     "responsev2": {
+      "predictionOutput": {
+       "text": "Made-up SMS"
+      }
+     }
+    }
+   }
+  }
+ },
+ "runs": [
+  {
+   "input": {
+    "text": "Sports day",
+    "text_1": "SMS"
+   },
+   "expected": {
+    "status": "Succeeded",
+    "actions": {
+     "Initialize_variable_EmailText": "Succeeded",
+     "Initialize_variable_SMSText": "Succeeded",
+     "Compose_Description": "Succeeded",
+     "Switch": "Succeeded",
+     "Compose_GUID": "Succeeded",
+     "Respond_to_a_PowerApp_or_flow": "Succeeded",
+     "ScopeSMS": "Succeeded",
+     "SMS": "Succeeded",
+     "Create_Completion_SMS": "Succeeded",
+     "Set_variable_SMSText": "Succeeded",
+     "ScopeEmail": "Skipped",
+     "Email": "Skipped",
+     "Create_Completion_Email": "Skipped",
+     "Set_variable_EmailText": "Skipped",
+     "ScopeBoth": "Skipped",
+     "Email_Both": "Skipped",
+     "SMS_Both": "Skipped",
+     "Create_Completion_Email_Both": "Skipped",
+     "Create_Completion_SMS_Both": "Skipped",
+     "Set_variable_Email_Both": "Skipped",
+     "Set_variable_SMS_Both": "Skipped"
+    },
+    "http": 200,
+    "body": {
+     "email": "<any>",
+     "sms": "Made-up SMS",
+     "messageid": "<guid>"
+    },
+    "inputs": {
+     "Create_Completion_SMS": {
+      "parameters": {
+       "item/requestv2/prompt": "Pretend you are a school principal. Generate an sms message to send the parents. Maximum 160 characters. The message should be about:Sports day",
+       "item/requestv2/parameters": "<any>"
+      }
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "text": "Sports day",
+    "text_1": "Both"
+   },
+   "expected": {
+    "status": "Succeeded",
+    "actions": {
+     "Initialize_variable_EmailText": "Succeeded",
+     "Initialize_variable_SMSText": "Succeeded",
+     "Compose_Description": "Succeeded",
+     "Switch": "Succeeded",
+     "Compose_GUID": "Succeeded",
+     "Respond_to_a_PowerApp_or_flow": "Succeeded",
+     "ScopeBoth": "Succeeded",
+     "Email_Both": "Succeeded",
+     "SMS_Both": "Succeeded",
+     "Create_Completion_Email_Both": "Succeeded",
+     "Create_Completion_SMS_Both": "Succeeded",
+     "Set_variable_Email_Both": "Succeeded",
+     "Set_variable_SMS_Both": "Succeeded",
+     "ScopeEmail": "Skipped",
+     "Email": "Skipped",
+     "Create_Completion_Email": "Skipped",
+     "Set_variable_EmailText": "Skipped",
+     "ScopeSMS": "Skipped",
+     "SMS": "Skipped",
+     "Create_Completion_SMS": "Skipped",
+     "Set_variable_SMSText": "Skipped"
+    },
+    "http": 200,
+    "body": {
+     "email": "Made-up email",
+     "sms": "Made-up SMS",
+     "messageid": "<guid>"
+    }
+   }
+  }
+ ]
+}

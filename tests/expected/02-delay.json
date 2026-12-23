@@ -1,0 +1,20 @@
+{
+ "flow": "security-role-management/AddanewAADGroupandassociatedteam-C88347D4-93F9-ED11-8F6D-6045BD0CF003.json",
+ "covers": "Wait, and expressions in connector inputs",
+ "reason": "A straight line of four actions. replace() removes '-' and then spaces from the group name. The Delay waits 30 seconds, so the run takes at least that long.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/logic-apps-workflow-actions-triggers", "https://learn.microsoft.com/azure/logic-apps/expression-functions-reference"],
+ "replies": {
+  "Get_a_row_by_ID_-_System_Admin_Account": {"outputs": {"body": {"systemuserid": "user-1", "_businessunitid_value": "unit-1"}}},
+  "Create_security_group": {"outputs": {"body": {"id": "group-1"}}},
+  "Add_a_new_row_-_Create_a_new_Team": {"outputs": {"body": {}}}
+ },
+ "runs": [{"input": {"text": "Made-Up Group", "text_1": "Made-up description", "text_2": "Made Team"}, "expected": {
+  "status": "Succeeded",
+  "actions": {"Get_a_row_by_ID_-_System_Admin_Account": "Succeeded", "Create_security_group": "Succeeded", "Delay_for_30_seconds_to_allow_the_team_to_create": "Succeeded", "Add_a_new_row_-_Create_a_new_Team": "Succeeded"},
+  "min_seconds": 30,
+  "inputs": {
+   "Create_security_group": {"parameters": {"body/displayName": "Made-Up Group", "body/description": "Made-up description", "body/mailNickname": "MadeUpGroup", "body/securityEnabled": true, "body/mailEnabled": false}},
+   "Add_a_new_row_-_Create_a_new_Team": {"parameters": {"entityName": "teams", "item/administratorid@odata.bind": "systemusers(user-1)", "item/businessunitid@odata.bind": "businessunits(unit-1)", "item/membershiptype": 0, "item/name": "Made Team", "item/teamtype": 2, "item/azureactivedirectoryobjectid": "group-1", "item/description": "Synced to Azure AD Group Made-Up Group"}}
+  }
+ }}]
+}

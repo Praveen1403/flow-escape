@@ -1,0 +1,10 @@
+{
+ "flow": "always-reply-to-request/PatternAlwaysreplytoHTTPrequest-CD602B70-A83E-EE11-BDF3-0022482A4279.json",
+ "covers": "failed step with a run-after branch: Scope, Compose, Response, Terminate",
+ "reason": "div(5, 0) fails the Compose. A scope whose final action failed is Failed, so the Succeeded branch is skipped and the Failed branch runs. Terminate then ends the run with its status and error. The body is result('Scope')[0]?['error']: Microsoft does not document that property's content for a Compose, so only the status code is checked.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/error-exception-handling", "https://learn.microsoft.com/azure/logic-apps/logic-apps-workflow-actions-triggers", "https://learn.microsoft.com/azure/logic-apps/expression-functions-reference"],
+ "runs": [{"input": {}, "expected": {
+  "status": "Failed", "error_contains": "An error has occured", "http": 500,
+  "actions": {"Actual_Work": "Failed", "Scope": "Failed", "Response_OK": "Skipped", "Response_Error": "Succeeded", "Terminate_with_Failed": "Succeeded"}
+ }}]
+}

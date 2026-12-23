@@ -1,0 +1,139 @@
+{
+ "flow": "sharepoint-followsites/Findsites-3E587800-9A7C-EE11-8178-002248C6B93D.json",
+ "covers": "ParseJson, loop, Query, AppendToArrayVariable",
+ "reason": "One site is appended per search row, in order. @{...} turns the array into JSON text, which is compared as JSON because spacing is not specified.",
+ "docs": [
+  "https://learn.microsoft.com/azure/logic-apps/logic-apps-control-flow-loops",
+  "https://learn.microsoft.com/azure/logic-apps/expression-functions-reference"
+ ],
+ "replies": {
+  "Search_for_site": {
+   "outputs": {
+    "body": {
+     "d": {
+      "query": {
+       "PrimaryQueryResult": {
+        "RelevantResults": {
+         "Table": {
+          "Rows": {
+           "results": [
+            {
+             "__metadata": {
+              "type": "row"
+             },
+             "Cells": {
+              "results": [
+               {
+                "__metadata": {
+                 "type": "cell"
+                },
+                "Key": "Rank",
+                "Value": "1",
+                "ValueType": "Edm.String"
+               },
+               {
+                "__metadata": {
+                 "type": "cell"
+                },
+                "Key": "Title",
+                "Value": "alpha",
+                "ValueType": "Edm.String"
+               },
+               {
+                "__metadata": {
+                 "type": "cell"
+                },
+                "Key": "Path",
+                "Value": "https://contoso.example/sites/alpha",
+                "ValueType": "Edm.String"
+               }
+              ]
+             }
+            },
+            {
+             "__metadata": {
+              "type": "row"
+             },
+             "Cells": {
+              "results": [
+               {
+                "__metadata": {
+                 "type": "cell"
+                },
+                "Key": "Rank",
+                "Value": "1",
+                "ValueType": "Edm.String"
+               },
+               {
+                "__metadata": {
+                 "type": "cell"
+                },
+                "Key": "Title",
+                "Value": "beta",
+                "ValueType": "Edm.String"
+               },
+               {
+                "__metadata": {
+                 "type": "cell"
+                },
+                "Key": "Path",
+                "Value": "https://contoso.example/sites/beta",
+                "ValueType": "Edm.String"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "runs": [
+  {
+   "input": {
+    "text": "made"
+   },
+   "expected": {
+    "status": "Succeeded",
+    "actions": {
+     "Initialize_Sites_array_variable": "Succeeded",
+     "Search_for_site": "Succeeded",
+     "Parse_site_search_results_JSON": "Succeeded",
+     "Loop_through_results": "Succeeded",
+     "Parse_cells_JSON": "Succeeded",
+     "Filter_array_to_get_title": "Succeeded",
+     "Filter_array_to_get_path": "Succeeded",
+     "Append_to_Sites_array": "Succeeded",
+     "Respond_to_a_PowerApp_or_flow": "Succeeded"
+    },
+    "trace": {
+     "Append_to_Sites_array": [
+      "Succeeded",
+      "Succeeded"
+     ]
+    },
+    "http": 200,
+    "body": {
+     "sites": {
+      "<json>": [
+       {
+        "siteTitle": "alpha",
+        "siteUri": "https://contoso.example/sites/alpha"
+       },
+       {
+        "siteTitle": "beta",
+        "siteUri": "https://contoso.example/sites/beta"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

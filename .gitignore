@@ -1,0 +1,15 @@
+# Public sample flows, downloaded as README.md says. They are not part of this project
+samples/pnp/
+.venv/
+__pycache__/
+node_modules/
+# Converted flows and the Node-RED user folder: made from exports, and can hold settings
+converted/
+.nodered/
+# Airflow home for tests and local runs: database, logs, DAG copies
+.airflow/
+.DS_Store
+# Working notes, kept local
+/PLAN.md
+/CLAUDE.md
+/progress.md

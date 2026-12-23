@@ -1,0 +1,38 @@
+{
+  "about": "Worked out by hand from the flow before it was run. Three loops over the 3-day list are nested, so 2 members there give 2 x 2 x 2 = 8 e-mails, in the order Ada, Bo repeated. The 7-day list has its own single loop. {today+3} and {today+7} are UTC dates.",
+  "flow": "gym-management-app/SubscriptionReminder-CD7AD75F-F442-EF11-8409-0022480BF39E.json",
+  "variables": {
+    "FLOW_EnvVariables_marv_EnvVariables": "https://fake.invalid/sites/gym",
+    "FLOW_ListVariables_marv_ListVariables": "members-list"
+  },
+  "members": {
+    "3": [{"Title": "Ada", "EmailAddress": "ada@fake.invalid"}, {"Title": "Bo", "EmailAddress": "bo@fake.invalid"}],
+    "7": [{"Title": "Cy", "EmailAddress": "cy@fake.invalid"}]
+  },
+  "runs": {
+    "all succeed": {
+      "dag_state": "success",
+      "tasks": {
+        "Initialize_variable_3": "success", "Initialize_variable_7": "success",
+        "Get_items_3_days": "success", "Get_items_7_days": "success",
+        "For_each": "success", "For_each_3": "success", "end_of_flow": "success"
+      },
+      "queries": [
+        {"dataset": "https://fake.invalid/sites/gym", "table": "members-list", "$filter": "DueDate2 eq'{today+3}'"},
+        {"dataset": "https://fake.invalid/sites/gym", "table": "members-list", "$filter": "DueDate2 eq'{today+7}'"}
+      ],
+      "to_3_days": ["ada", "bo", "ada", "bo", "ada", "bo", "ada", "bo"],
+      "to_7_days": ["cy"]
+    },
+    "the 7-day query fails": {
+      "dag_state": "failed",
+      "tasks": {
+        "Initialize_variable_3": "success", "Initialize_variable_7": "success",
+        "Get_items_3_days": "success", "Get_items_7_days": "failed",
+        "For_each": "success", "For_each_3": "skipped", "end_of_flow": "failed"
+      },
+      "to_3_days": ["ada", "bo", "ada", "bo", "ada", "bo", "ada", "bo"],
+      "to_7_days": []
+    }
+  }
+}

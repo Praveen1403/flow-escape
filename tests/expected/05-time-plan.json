@@ -1,0 +1,20 @@
+{
+ "flow": "ai-time-management-flow/AIPromptTimeManagement-CF92C4B1-CAD9-EE11-904D-0022482A4279.json",
+ "covers": "AppendToStringVariable, Query, two loops, time zone functions, scheduled trigger",
+ "reason": "Central Standard Time is UTC-6 in January and UTC-5 in July (daylight saving). convertTimeZone without a format returns the round-trip form without Z, as in Microsoft's example. Only the two to-dos due today pass the filter. A string variable with no start value takes the first appended text as its value.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/expression-functions-reference", "https://learn.microsoft.com/windows-hardware/manufacture/desktop/default-time-zones"],
+ "replies": {
+  "Get_events_(V4)": {"outputs": {"body": {"value": [{"subject": "Standup", "start": "2026-01-15T15:00:00.0000000Z", "end": "2026-01-15T15:30:00.0000000Z"}, {"subject": "Review", "start": "2026-07-15T15:00:00.0000000Z", "end": "2026-07-15T16:00:00.0000000Z"}]}}},
+  "List_to-do's_by_folder_(V2)": {"outputs": {"body": [{"title": "Pay made-up bill", "dueDateTime": {"dateTime": "{now}"}}, {"title": "Old", "dueDateTime": {"dateTime": "2020-01-01T12:00:00.0000000"}}, {"title": "Water plants", "dueDateTime": {"dateTime": "{now}"}}]}},
+  "Create_text_with_GPT_using_a_prompt": {"outputs": {"body": {"responsev2": {"predictionOutput": {"text": "PLAN"}}}}},
+  "Send_an_email_(V2)": {"outputs": {}}
+ },
+ "runs": [{"input": {}, "expected": {
+  "status": "Succeeded",
+  "actions": {"Send_to_Email": "Succeeded", "Initialize_Events_Variable": "Succeeded", "Initialize_ToDos_Variable": "Succeeded", "Get_events_(V4)": "Succeeded", "Loop_through_events": "Succeeded", "Append_to_string_variable": "Succeeded", "List_to-do's_by_folder_(V2)": "Succeeded", "Filter_array": "Succeeded", "Loop_through_todos": "Succeeded", "Append_to_string_variable_2": "Succeeded", "Create_text_with_GPT_using_a_prompt": "Succeeded", "Send_an_email_(V2)": "Succeeded"},
+  "inputs": {
+   "Create_text_with_GPT_using_a_prompt": {"parameters": {"recordId": "<any>", "item/requestv2/priorities": "Pay made-up bill , Water plants , ", "item/requestv2/meetings": "Standup event from 2026-01-15T09:00:00.0000000 to 2026-01-15T09:30:00.0000000,Review event from 2026-07-15T10:00:00.0000000 to 2026-07-15T11:00:00.0000000,"}},
+   "Send_an_email_(V2)": {"parameters": {"emailMessage/To": "enter email here", "emailMessage/Subject": "Your AI Daily Time Management Plan", "emailMessage/Body": "<p>Here is your AI Generated Time Management Plan for {today}<br>\n<br>\n<br>\nPLAN</p>", "emailMessage/Importance": "Normal"}}
+  }
+ }}]
+}

@@ -1,0 +1,17 @@
+[project]
+name = "flowescape"
+version = "0.1.0"
+description = "Converts Power Automate flows to Node-RED or Airflow and lists what still needs a person."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+flowescape = "flowescape.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "flowescape"
+module-root = ""

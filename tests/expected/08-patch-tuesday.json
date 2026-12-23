@@ -1,0 +1,10 @@
+{
+ "flow": "patch-tuesday/PatchTuesdayArbitraryDateFlow-9F5C360E-9184-EE11-8179-000D3A5A8269.json",
+ "covers": "ParseJson, InitializeVariable, date functions, Http response to the caller",
+ "reason": "Calendar check by hand: the second Tuesday of December 2026 is the 8th, and of March 2027 the 9th. parseDateTime of a date with no zone gives a time without Z (Microsoft's examples), which startOfMonth and addDays keep.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/expression-functions-reference", "https://learn.microsoft.com/azure/logic-apps/logic-apps-workflow-actions-triggers"],
+ "runs": [
+  {"input": {"text": "2026-12-22"}, "expected": {"status": "Succeeded", "actions": {"Parse_JSON": "Succeeded", "Compose_-_Start_of_Month": "Succeeded", "Initialize_variable_-_DayOfWeek1stDay": "Succeeded", "Initialize_variable_-_DaysToAddArray": "Succeeded", "Initialize_variable_-_DaysToAdd": "Succeeded", "Compose_-_Patch_Tuesday": "Succeeded", "Respond_to_a_PowerApp_or_flow": "Succeeded"}, "http": 200, "body": {"patchtuesday": "2026-12-08T00:00:00.0000000"}}},
+  {"input": {"text": "2027-03-31"}, "expected": {"status": "Succeeded", "actions": {"Parse_JSON": "Succeeded", "Compose_-_Start_of_Month": "Succeeded", "Initialize_variable_-_DayOfWeek1stDay": "Succeeded", "Initialize_variable_-_DaysToAddArray": "Succeeded", "Initialize_variable_-_DaysToAdd": "Succeeded", "Compose_-_Patch_Tuesday": "Succeeded", "Respond_to_a_PowerApp_or_flow": "Succeeded"}, "http": 200, "body": {"patchtuesday": "2027-03-09T00:00:00.0000000"}}}
+ ]
+}

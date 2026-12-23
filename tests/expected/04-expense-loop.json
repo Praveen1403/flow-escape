@@ -1,0 +1,23 @@
+{
+ "flow": "ai-driven-expense-report-processing/AnalyzeIncomingExpenseReports-48145D99-32F9-EF11-9340-7C1E521A0E3F.json",
+ "covers": "loop, IncrementVariable, SetVariable, InitializeVariable, splitOn",
+ "reason": "Two attachments: the float total is 0 + 12.5 + 7.25 = 19.75, and Purpose keeps the value of the last round. The trigger is a connector, so its todo line is removed and the splitOn body is sent in.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/logic-apps-workflow-actions-triggers", "https://learn.microsoft.com/azure/logic-apps/logic-apps-create-variables-store-values"],
+ "wire_trigger": true,
+ "replies": {
+  "Get_user_profile_of_the_sender": {"outputs": {"body": {"userPrincipalName": "a@example.com", "displayName": "Made Up"}}},
+  "Add_a_new_row_to_Expense_Report_table": {"outputs": {"body": {"gmx_expensereportid": "report-1"}}},
+  "Analyse_Expense_Report_email_and_attachments_": {"by": "parameters.item/requestv2/receipts/base64Encoded", "cases": {
+   "QUFB": {"outputs": {"body": {"responsev2": {"predictionOutput": {"structuredOutput": {"Amount": 12.5, "Purpose": "Taxi", "Category": "Travel", "ExpenseDate": "2026-01-02"}}}}}},
+   "QkJC": {"outputs": {"body": {"responsev2": {"predictionOutput": {"structuredOutput": {"Amount": 7.25, "Purpose": "Lunch", "Category": "Food", "ExpenseDate": "2026-01-03"}}}}}}}},
+  "Add_a_new_row_to_Expenses_table": {"outputs": {"body": {"gmx_expenseid": "expense-1"}}},
+  "Upload_attachment_to_Expense_record": {"outputs": {}},
+  "Update_the_Expense_Report_row_details": {"outputs": {}}
+ },
+ "runs": [{"input": {"value": [{"from": "a@example.com", "body": "made-up mail", "attachments": [{"name": "r1.png", "contentBytes": "QUFB"}, {"name": "r2.png", "contentBytes": "QkJC"}]}]}, "expected": {
+  "status": "Succeeded",
+  "actions": {"Add_a_new_row_to_Expense_Report_table": "Succeeded", "Get_user_profile_of_the_sender": "Succeeded", "Initialize_Purpose_variable": "Succeeded", "Initialize_Total_Expense_Amount": "Succeeded", "Apply_to_each": "Succeeded", "Analyse_Expense_Report_email_and_attachments_": "Succeeded", "Add_a_new_row_to_Expenses_table": "Succeeded", "Upload_attachment_to_Expense_record": "Succeeded", "Set_Purpose_variable": "Succeeded", "Increment_Total_Expense_Amount_variable": "Succeeded", "Update_the_Expense_Report_row_details": "Succeeded"},
+  "trace": {"Increment_Total_Expense_Amount_variable": ["Succeeded", "Succeeded"]},
+  "inputs": {"Update_the_Expense_Report_row_details": {"parameters": {"entityName": "gmx_expensereports", "recordId": "report-1", "item/gmx_approvalstatus": 807060000, "item/gmx_purpose": "Lunch", "item/gmx_totalamount": 19.75}}}
+ }}]
+}

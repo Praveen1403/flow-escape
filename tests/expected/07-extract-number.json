@@ -1,0 +1,12 @@
+{
+ "flow": "utility-flow-to-extract-number-by-length/Utilitytoextractnumberbylength-56205717-AEAC-EF11-8A69-7C1E52577CF6.json",
+ "covers": "Select, Query, chunk, range, isInt, split",
+ "reason": "Every non-digit becomes 'n'. Joining gives nn12n345n6789, and splitting on n keeps the empty parts: '', '', '12', '345', '6789'. The first part of the wanted length is returned, or an empty string.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/expression-functions-reference"],
+ "runs": [
+  {"input": {"text": "ab12c345d6789", "number": 3}, "expected": {"status": "Succeeded", "actions": {"Compose": "Succeeded", "Select": "Succeeded", "Compose_1": "Succeeded", "Filter_array": "Succeeded", "Compose_2": "Succeeded", "Respond_to_a_Power_App_or_flow": "Succeeded"},
+   "outputs": {"Compose_1": ["", "", "12", "345", "6789"], "Respond_to_a_Power_App_or_flow": {"statusCode": 200, "headers": {}, "body": {"output": "345"}}}}},
+  {"input": {"text": "ab12c345d6789", "number": 5}, "expected": {"status": "Succeeded", "actions": {"Compose": "Succeeded", "Select": "Succeeded", "Compose_1": "Succeeded", "Filter_array": "Succeeded", "Compose_2": "Succeeded", "Respond_to_a_Power_App_or_flow": "Succeeded"},
+   "outputs": {"Respond_to_a_Power_App_or_flow": {"statusCode": 200, "headers": {}, "body": {"output": ""}}}}}
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "flow": "mention-teams-channel-in-post/MentionTeamorChannelinPost-7933792D-3CF7-EF11-BAE2-0022482A54FE.json",
+ "covers": "nested conditions three deep, Query, Response: channel path, team path, wrong channel, wrong team",
+ "reason": "Only the branch whose condition is true runs, everything in the other branch is skipped. A condition that is false with no else branch still succeeds.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/logic-apps-workflow-actions-triggers", "https://learn.microsoft.com/azure/logic-apps/expression-functions-reference", "https://learn.microsoft.com/azure/logic-apps/error-exception-handling"],
+ "replies": {
+  "List_teams": {"outputs": {"body": {"value": [{"id": "team-0", "displayName": "Other"}, {"id": "team-1", "displayName": "Made Team"}]}}},
+  "List_channels": {"outputs": {"body": {"value": [{"id": "channel-1", "displayName": "General"}, {"id": "channel-2", "displayName": "Random"}]}}},
+  "Send_a_Microsoft_Graph_HTTP_request-Mention_Channel": {"outputs": {}},
+  "Send_a_Microsoft_Graph_HTTP_request-Mention_Team": {"outputs": {}}
+ },
+ "runs": [
+  {"input": {"text": "Channel", "text_1": "Made Team", "text_2": "General", "text_3": "hello"}, "expected": {
+   "status": "Succeeded",
+   "actions": {"List_teams": "Succeeded", "Filter_array": "Succeeded", "Condition": "Succeeded", "List_channels": "Succeeded", "Filter_array_1": "Succeeded", "Condition_-_Validate_Channel_Name": "Succeeded", "Condition_-_Check_Mention_To_option": "Succeeded", "Send_a_Microsoft_Graph_HTTP_request-Mention_Channel": "Succeeded", "Send_a_Microsoft_Graph_HTTP_request-Mention_Team": "Skipped", "Respond_to_a_Power_App_or_flow_1": "Succeeded", "Respond_to_a_Power_App_or_flow-copy": "Skipped"},
+   "inputs": {"Send_a_Microsoft_Graph_HTTP_request-Mention_Channel": {"parameters": {"Uri": "https://graph.microsoft.com/v1.0/teams/team-1/channels/channel-1/messages", "Method": "POST", "ContentType": "application/json", "Body": {"<json>": {"body": {"contentType": "html", "content": "<div><div><at id=\"0\">General</at>&nbsp;hello</div></div>"}, "mentions": [{"id": 0, "mentionText": "General", "mentioned": {"conversation": {"id": "channel-1", "displayName": "General", "conversationIdentityType": "channel"}}}]}}}}},
+   "outputs": {"Respond_to_a_Power_App_or_flow_1": {"statusCode": 200, "headers": {}, "body": {"status": "Success"}}}
+  }},
+  {"input": {"text": "Teams", "text_1": "Made Team", "text_2": "General", "text_3": "hi"}, "expected": {
+   "status": "Succeeded",
+   "actions": {"List_teams": "Succeeded", "Filter_array": "Succeeded", "Condition": "Succeeded", "List_channels": "Succeeded", "Filter_array_1": "Succeeded", "Condition_-_Validate_Channel_Name": "Succeeded", "Condition_-_Check_Mention_To_option": "Succeeded", "Send_a_Microsoft_Graph_HTTP_request-Mention_Channel": "Skipped", "Send_a_Microsoft_Graph_HTTP_request-Mention_Team": "Succeeded", "Respond_to_a_Power_App_or_flow_1": "Succeeded", "Respond_to_a_Power_App_or_flow-copy": "Skipped"}
+  }},
+  {"input": {"text": "Channel", "text_1": "Made Team", "text_2": "Nope", "text_3": "hi"}, "expected": {
+   "status": "Succeeded",
+   "actions": {"List_teams": "Succeeded", "Filter_array": "Succeeded", "Condition": "Succeeded", "List_channels": "Succeeded", "Filter_array_1": "Succeeded", "Condition_-_Validate_Channel_Name": "Succeeded", "Condition_-_Check_Mention_To_option": "Skipped", "Send_a_Microsoft_Graph_HTTP_request-Mention_Channel": "Skipped", "Send_a_Microsoft_Graph_HTTP_request-Mention_Team": "Skipped", "Respond_to_a_Power_App_or_flow_1": "Skipped", "Respond_to_a_Power_App_or_flow-copy": "Succeeded"},
+   "outputs": {"Respond_to_a_Power_App_or_flow-copy": {"statusCode": 200, "headers": {}, "body": {"status": "Failed", "error": "Invalid Channel Name"}}}
+  }},
+  {"input": {"text": "Channel", "text_1": "Nobody", "text_2": "General", "text_3": "hi"}, "expected": {
+   "status": "Succeeded",
+   "actions": {"List_teams": "Succeeded", "Filter_array": "Succeeded", "Condition": "Succeeded", "List_channels": "Skipped", "Filter_array_1": "Skipped", "Condition_-_Validate_Channel_Name": "Skipped", "Condition_-_Check_Mention_To_option": "Skipped", "Send_a_Microsoft_Graph_HTTP_request-Mention_Channel": "Skipped", "Send_a_Microsoft_Graph_HTTP_request-Mention_Team": "Skipped", "Respond_to_a_Power_App_or_flow_1": "Skipped", "Respond_to_a_Power_App_or_flow-copy": "Skipped"}
+  }}
+ ]
+}

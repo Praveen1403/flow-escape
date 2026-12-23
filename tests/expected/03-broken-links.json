@@ -1,0 +1,38 @@
+{
+ "flow": "sharepoint-brokenlinks-checker/CheckBrokenLinks-F171EA88-DB8A-EE11-8178-002248C6B93D.json",
+ "covers": "loop, four levels of conditions, failed steps with run-after branches, real Http calls to a local server, AppendToArrayVariable, ParseJson",
+ "reason": "split on '[' gives five items. Item 1 has no ']' so nothing inside the first condition runs. Item 2 answers 200, so the Failed branch after Http is skipped. Item 3 answers 404: Http fails and the link is appended. Item 4: both SharePoint calls fail, so it is appended. Item 5: the first call works, so the two actions after it are skipped. Every failure has a branch that handles it: a branch ending in a skipped action takes its predecessor's status, so loop and run succeed. The trigger is a connector, so its todo line is removed and the splitOn body is sent in.",
+ "docs": ["https://learn.microsoft.com/azure/logic-apps/error-exception-handling", "https://learn.microsoft.com/azure/logic-apps/logic-apps-workflow-actions-triggers", "https://learn.microsoft.com/azure/logic-apps/expression-functions-reference"],
+ "wire_trigger": true,
+ "replies": {
+  "Get_item_from_broken_links_list": {"outputs": {"body": {"value": []}}},
+  "Get_page_content": {"outputs": {"body": {"d": {"CanvasContent1": "made-up page"}}}},
+  "Convert_page_content_to_plain_text": {"outputs": {"body": "Intro [{server}/ok] then [{server}/missing] then [/sites/x/gone.docx] then [/sites/x/there.docx] end"}},
+  "Get_link_content_-_file": {"by": "parameters.path", "cases": {"/sites/x/gone.docx": {"fail": "not found"}, "/sites/x/there.docx": {"outputs": {"body": "x"}}}},
+  "Send_http_request_to_link_-_site": {"fail": "not found"},
+  "Update_item_in_broken_links_list": {"fail": "must not be called"},
+  "Create_item_in_broken_links_list": {"outputs": {"body": {}}}
+ },
+ "runs": [{"input": {"value": [{"{VersionNumber}": "1.0", "ID": 7, "Title": "Made-up page", "Author": {"Claims": "user@example.com"}}]}, "expected": {
+  "status": "Succeeded",
+  "actions": {
+   "Initialize_SharePointTenantName_variable": "Succeeded", "Initialize_SharePointRootSiteURL_variable": "Succeeded", "Initialize_BrokenLinks_variable": "Succeeded",
+   "Check_page_version_number": "Succeeded", "Get_item_from_broken_links_list": "Succeeded", "Check_broken_link_item_status": "Succeeded",
+   "Get_page_content": "Succeeded", "Parse_page_content_JSON": "Succeeded", "Convert_page_content_to_plain_text": "Succeeded", "Extract_possible_links": "Succeeded",
+   "Loop_through_possible_links": "Succeeded", "Compose": "Succeeded", "Check_if_link_contains_a_title": "Succeeded", "Extract_link": "Succeeded",
+   "Check_if_this_is_a_SharePoint_link": "Succeeded", "Get_link_content_-_file": "Succeeded", "Send_http_request_to_link_-_site": "Skipped",
+   "Append_to_BrokenLinks_variable_-_SharePoint_link": "Skipped", "Send_http_request_to_the_link_source": "Skipped", "Append_to_BrokenLinks_variable_": "Skipped",
+   "Check_if_BrokenLinks_array_contains_items": "Succeeded", "Check_if_a_broken_link_item_was_found": "Succeeded",
+   "Update_item_in_broken_links_list": "Skipped", "Create_item_in_broken_links_list": "Succeeded"
+  },
+  "trace": {
+   "Extract_link": ["Skipped", "Succeeded", "Succeeded", "Succeeded", "Succeeded"],
+   "Get_link_content_-_file": ["Skipped", "Skipped", "Skipped", "Failed", "Succeeded"],
+   "Send_http_request_to_link_-_site": ["Skipped", "Skipped", "Skipped", "Failed", "Skipped"],
+   "Append_to_BrokenLinks_variable_-_SharePoint_link": ["Skipped", "Skipped", "Skipped", "Succeeded", "Skipped"],
+   "Send_http_request_to_the_link_source": ["Skipped", "Succeeded", "Failed", "Skipped", "Skipped"],
+   "Append_to_BrokenLinks_variable_": ["Skipped", "Skipped", "Succeeded", "Skipped", "Skipped"]
+  },
+  "inputs": {"Create_item_in_broken_links_list": {"parameters": {"dataset": "<any>", "table": "<any>", "item/PageTitle": "Made-up page", "item/PageId": 7, "item/PageAuthor/Claims": "user@example.com", "item/Links": "{server}/missing;/sites/x/gone.docx", "item/Status/Value": "Pending Validation"}}}
+ }}]
+}
