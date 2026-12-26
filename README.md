@@ -1,5 +1,9 @@
 # Flow Escape
 
+[![Tests](https://github.com/Praveen1403/flow-escape/actions/workflows/test.yml/badge.svg)](https://github.com/Praveen1403/flow-escape/actions/workflows/test.yml)
+
+**Convert Power Automate cloud flows to Node-RED or Airflow, with a worklist of every step that still needs a person.**
+
 Moving off Power Automate usually means rebuilding every cloud flow by hand. Flow Escape converts the flows in an exported solution to Node-RED (or, for scheduled flows, Airflow) and writes a worklist of everything that still needs a person, so no step is dropped silently.
 
 It works offline on files: no Microsoft login, API or SDK.
@@ -14,7 +18,7 @@ It works offline on files: no Microsoft login, API or SDK.
 - Turning on (unpausing) an Airflow DAG runs it once at once, for the latest scheduled time that has passed.
 - Connector actions are placeholders. They stop with an error until you write them.
 
-## One real example
+## Example
 
 `PatchTuesdayArbitraryDateFlow` from the public `patch-tuesday` sample takes a date and answers with that month's Patch Tuesday.
 
@@ -63,11 +67,21 @@ All 7 actions converted, and the worklist still has two things to do:
 - [ ] **Get\_items\_3\_days**: connector shared\_sharepointonline needs its own login. Write the call, or wire in another node
 ```
 
+## Requirements
+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [Node.js](https://nodejs.org/) 22 with npm
+- `make`, `curl` and `shasum`
+
+| System | Status |
+|---|---|
+| macOS | Developed and tested here |
+| Linux | The tests run on every push, except those that need the sample flows or Airflow |
+| Windows | Not tested. Use [WSL 2](https://learn.microsoft.com/windows/wsl/install) and clone the project into its own file system, not under `/mnt/c` |
+
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js](https://nodejs.org/) 22 with npm, `make`, `curl` and `shasum`. Developed on macOS; the CI workflow runs the tests on Linux, except those that need the samples or Airflow. Run every command from the project folder (the one with this file).
-
-On Windows, use [WSL 2](https://learn.microsoft.com/windows/wsl/install) and clone the project inside it, not under `/mnt/c`. I have not tested that.
+Run every command from the project folder.
 
 ```sh
 uv sync
@@ -166,7 +180,7 @@ Measured on all 46 flows of the samples at the commit above. To repeat it, downl
 
 The command for the Airflow row reports 436 "on the worklist": that counts every action of the 42 flows that get no DAG. Of the 4 scheduled flows, all load in Airflow and one is tested from start to finish (`make airflow`, then `make test`).
 
-Read this before you trust the numbers:
+How to read these numbers:
 
 - The results **match documented behaviour** as far as they are tested. Nothing was compared with the real Power Automate service.
 - The behaviour tests are not independent. Their author had read the engine before writing the expected results.
