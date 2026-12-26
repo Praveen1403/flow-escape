@@ -67,6 +67,8 @@ All 7 actions converted, and the worklist still has two things to do:
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js](https://nodejs.org/) 22 with npm, `make`, `curl` and `shasum`. Developed on macOS; the CI workflow runs the tests on Linux, except those that need the samples or Airflow. Run every command from the project folder (the one with this file).
 
+On Windows, use [WSL 2](https://learn.microsoft.com/windows/wsl/install) and clone the project inside it, not under `/mnt/c`. I have not tested that.
+
 ```sh
 uv sync
 npm ci --ignore-scripts
